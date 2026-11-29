@@ -92,6 +92,10 @@ def phase8_mpc():
     print(f"  Baseline max VFA: {bl_df['vfa_mgl'].max():.1f} mg/L")
     print(f"  MPC max VFA:      {mpc_df['vfa_mgl'].max():.1f} mg/L")
 
+def phase9_report_figures():
+    from src.generate_report_figures import main as gen_figures
+    gen_figures()
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--skip-eda', action='store_true', help='Skip EDA figure generation')
@@ -111,6 +115,7 @@ if __name__ == '__main__':
         (phase6_lstm,      "Phase 6: LSTM / time-series forecasting"),
         (phase7_early_warning,"Phase 7: Early warning system"),
         (phase8_mpc,       "Phase 8: MPC demonstration"),
+        (phase9_report_figures, "Phase 9: Comprehensive report figure generation"),
     ]
 
     print("\nAnaerobic Digester Anomaly Detection – Full Pipeline")
