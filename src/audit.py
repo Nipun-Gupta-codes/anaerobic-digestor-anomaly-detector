@@ -77,5 +77,7 @@ def main(out_dir: Path | None = None):
         for var, cols in KEY_VARS[name].items():
             print(f"  {var:28s} -> {availability(df, cols)}")
 
+run = main
+
 if __name__ == "__main__":
     main()
